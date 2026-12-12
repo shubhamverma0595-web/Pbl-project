@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Model Performance | HeartCare AI</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav class="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="logo">Heart<span>Care</span> AI</a>
+    <button class="menu-btn" id="menuBtn" aria-label="Menu">&#9776;</button>
+    <div class="nav-links" id="navLinks">
+      <a href="index.html">Home</a>
+      <a href="predict.html">Predict</a>
+      <a href="performance.html">Model Performance</a>
+    </div>
+  </div>
+</nav>
+
+<div class="page-title">
+  <div class="container">
+    <h1>Model Performance</h1>
+    <p>How well do the models work?</p>
+  </div>
+</div>
+
+<div class="container">
+
+  <section class="section" style="padding-bottom:10px">
+    <div class="grid-4" id="testCards"></div>
+  </section>
+
+  <section class="section">
+    <div class="card">
+      <h2>Model Comparison</h2>
+      <p id="cvInfo" style="margin-bottom:12px">Loading...</p>
+      <div class="table-wrap"><table id="cvTable"></table></div>
+      <p style="margin-top:10px">The highlighted row is the model used in the website.</p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="grid-3" style="grid-template-columns:1fr 1fr">
+      <div class="card">
+        <h3>ROC-AUC of each model</h3>
+        <div id="aucBars" style="margin-top:14px"></div>
+      </div>
+      <div class="card">
+        <h3>Confusion Matrix (test set)</h3>
+        <div class="cm" id="cm" style="margin-top:14px"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="card">
+      <h2>Data Cleaning Done</h2>
+      <div class="steps" style="margin-top:16px">
+        <div class="step"><h3>Removed duplicate rows</h3><p id="dupText">The same patient was repeated many times in the file.</p></div>
+        <div class="step"><h3>Fixed impossible values</h3><p>Cholesterol = 0 and blood pressure = 0 are not real values, so they were treated as missing and filled with the median.</p></div>
+        <div class="step"><h3>Split data before scaling</h3><p>The train and test split is done first, so the model never sees test patients while training. This avoids data leakage (fake 100% scores).</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section eda" style="padding-top:0">
+    <div class="section-title"><h2>Data Analysis Graphs</h2><p>Made using matplotlib and seaborn</p></div>
+    <div class="grid-3">
+      <figure class="card"><img src="/eda_plots/class_distribution.png" alt="Class distribution"><figcaption>Disease vs normal patients</figcaption></figure>
+      <figure class="card"><img src="/eda_plots/age_vs_thalach.png" alt="Age vs heart rate"><figcaption>Age vs maximum heart rate</figcaption></figure>
+      <figure class="card"><img src="/eda_plots/correlation_heatmap.png" alt="Correlation heatmap"><figcaption>Correlation between features</figcaption></figure>
+    </div>
+  </section>
+
+</div>
+
+<footer class="footer">
+  <p>&copy; <span id="year"></span> HeartCare AI | BCA (AI &amp; Data Science) Project | Graphic Era University</p>
+  <p>For learning purpose only. Not a replacement for a doctor.</p>
+</footer>
+<script src="main.js"></script>
+<script src="performance.js"></script>
+</body>
+</html>

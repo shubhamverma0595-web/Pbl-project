@@ -1,0 +1,68 @@
+{
+  "rows_original_csv": 1190,
+  "rows_after_cleaning": 918,
+  "cross_validation": [
+    {
+      "model": "Logistic Regression",
+      "accuracy": 0.8453,
+      "precision": 0.8546,
+      "recall": 0.8703,
+      "f1": 0.8612,
+      "roc_auc": 0.9103
+    },
+    {
+      "model": "Decision Tree",
+      "accuracy": 0.8017,
+      "precision": 0.823,
+      "recall": 0.823,
+      "f1": 0.8209,
+      "roc_auc": 0.8602
+    },
+    {
+      "model": "K-Nearest Neighbors",
+      "accuracy": 0.8442,
+      "precision": 0.8548,
+      "recall": 0.8703,
+      "f1": 0.8608,
+      "roc_auc": 0.8948
+    },
+    {
+      "model": "Random Forest",
+      "accuracy": 0.866,
+      "precision": 0.8681,
+      "recall": 0.8958,
+      "f1": 0.8812,
+      "roc_auc": 0.9254
+    },
+    {
+      "model": "Gradient Boosting",
+      "accuracy": 0.8595,
+      "precision": 0.8678,
+      "recall": 0.8839,
+      "f1": 0.8749,
+      "roc_auc": 0.9183
+    },
+    {
+      "model": "Stacking (final model)",
+      "accuracy": 0.8671,
+      "precision": 0.859,
+      "recall": 0.9116,
+      "f1": 0.8839,
+      "roc_auc": 0.9271
+    }
+  ],
+  "final_model": "Stacking (final model)",
+  "test_scores": {
+    "accuracy": 0.8859,
+    "precision": 0.8785,
+    "recall": 0.9216,
+    "f1": 0.8995,
+    "roc_auc": 0.9341
+  },
+  "confusion_matrix": {
+    "tn": 69,
+    "fp": 13,
+    "fn": 8,
+    "tp": 94
+  }
+}

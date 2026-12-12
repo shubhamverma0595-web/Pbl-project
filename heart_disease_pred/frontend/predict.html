@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Predict | HeartCare AI</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav class="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="logo">Heart<span>Care</span> AI</a>
+    <button class="menu-btn" id="menuBtn" aria-label="Menu">&#9776;</button>
+    <div class="nav-links" id="navLinks">
+      <a href="index.html">Home</a>
+      <a href="predict.html">Predict</a>
+      <a href="performance.html">Model Performance</a>
+    </div>
+  </div>
+</nav>
+
+<div class="page-title">
+  <div class="container">
+    <h1>Heart Disease Prediction</h1>
+    <p>Fill the patient details and click Predict</p>
+  </div>
+</div>
+
+<div class="container predict-layout">
+
+  <!-- form -->
+  <div class="card form-card">
+    <h2>Patient Details</h2>
+    <p class="sub">All fields are required. Values can be taken from a medical report.</p>
+
+    <div class="sample-box">
+      <div class="sample-title">&#9889; Quick test &mdash; load a ready-made sample patient</div>
+      <div class="sample-grid">
+        <button type="button" class="sample-card pos" id="samplePos">
+          <span class="s-tag">Sample 1</span>
+          <b>Positive case</b>
+          <span class="s-desc">58 yr male, chest pain, high cholesterol, exercise angina</span>
+        </button>
+        <button type="button" class="sample-card neg" id="sampleNeg">
+          <span class="s-tag">Sample 2</span>
+          <b>Negative case</b>
+          <span class="s-desc">35 yr female, normal BP and cholesterol, strong heart rate</span>
+        </button>
+      </div>
+      <div class="sample-loaded" id="sampleLoaded"></div>
+    </div>
+
+    <form id="predictForm" novalidate>
+
+      <fieldset>
+        <legend>Personal Information</legend>
+        <div class="form-row">
+          <div class="field" id="f_age">
+            <label for="age">Age</label>
+            <input type="number" id="age" min="1" max="120" placeholder="e.g. 52">
+            <span class="hint">Between 1 and 120 years</span>
+            <span class="error-msg"></span>
+          </div>
+          <div class="field" id="f_sex">
+            <label for="sex">Sex</label>
+            <select id="sex"><option value="">-- Select --</option><option value="1">Male</option><option value="0">Female</option></select>
+            
+            <span class="error-msg"></span>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Heart and Blood Details</legend>
+        <div class="form-row">
+          <div class="field" id="f_cp">
+            <label for="cp">Chest Pain Type</label>
+            <select id="cp"><option value="">-- Select --</option><option value="1">Typical Angina</option><option value="2">Atypical Angina</option><option value="3">Non-anginal Pain</option><option value="4">Asymptomatic</option></select>
+            
+            <span class="error-msg"></span>
+          </div>
+          <div class="field" id="f_trestbps">
+            <label for="trestbps">Resting Blood Pressure (mm Hg)</label>
+            <input type="number" id="trestbps" min="60" max="250" placeholder="e.g. 130">
+            <span class="hint">Normal is around 120</span>
+            <span class="error-msg"></span>
+          </div>
+          <div class="field" id="f_chol">
+            <label for="chol">Cholesterol (mg/dl)</label>
+            <input type="number" id="chol" min="50" max="700" placeholder="e.g. 240">
+            <span class="hint">Below 200 is desirable</span>
+            <span class="error-msg"></span>
+          </div>
+          <div class="field" id="f_thalach">
+            <label for="thalach">Maximum Heart Rate (bpm)</label>
+            <input type="number" id="thalach" min="50" max="250" placeholder="e.g. 150">
+            <span class="hint">Highest rate reached in test</span>
+            <span class="error-msg"></span>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Test Results</legend>
+        <div class="form-row">
+          <div class="field" id="f_fbs">
+            <label for="fbs">Fasting Blood Sugar &gt; 120 mg/dl</label>
+            <select id="fbs"><option value="">-- Select --</option><option value="0">No</option><option value="1">Yes</option></select>
+            
+            <span class="error-msg"></span>
+          </div>
+          <div class="field" id="f_restecg">
+            <label for="restecg">Resting ECG</label>
+            <select id="restecg"><option value="">-- Select --</option><option value="0">Normal</option><option value="1">ST-T Wave Abnormality</option><option value="2">Left Ventricular Hypertrophy</option></select>
+            
+            <span class="error-msg"></span>
+          </div>
+          <div class="field" id="f_exang">
+            <label for="exang">Exercise Induced Angina</label>
+            <select id="exang"><option value="">-- Select --</option><option value="0">No</option><option value="1">Yes</option></select>
+            <span class="hint">Chest pain while exercising</span>
+            <span class="error-msg"></span>
+          </div>
+          <div class="field" id="f_oldpeak">
+            <label for="oldpeak">ST Depression (Oldpeak)</label>
+            <input type="number" id="oldpeak" min="-3" max="10" step="0.1" placeholder="e.g. 1.5">
+            <span class="hint">Value from exercise ECG test</span>
+            <span class="error-msg"></span>
+          </div>
+          <div class="field" id="f_slope">
+            <label for="slope">ST Slope</label>
+            <select id="slope"><option value="">-- Select --</option><option value="1">Upsloping</option><option value="2">Flat</option><option value="3">Downsloping</option></select>
+            <span class="hint">Slope of peak exercise ST segment</span>
+            <span class="error-msg"></span>
+          </div>
+        </div>
+      </fieldset>
+
+      <div class="form-error" id="formError"></div>
+      <div class="btn-row">
+        <button type="submit" class="btn" id="predictBtn">Predict</button>
+        <button type="button" class="btn btn-grey" id="resetBtn">Reset</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- result -->
+  <div class="side">
+    <div class="card" id="resultCard">
+      <div class="result-placeholder" id="placeholder">
+        <div class="big">&#129658;</div>
+        <p>Your result will be shown here after you click <b>Predict</b>.</p>
+      </div>
+
+      <div id="resultContent" style="display:none">
+        <div class="result-head">
+          <h3>Prediction Result</h3>
+          <span class="badge" id="levelBadge"></span>
+        </div>
+        <div class="verdict" id="verdict"></div>
+        <div class="ring" id="ring">
+          <div class="ring-inner"><b id="probValue">0%</b><span>disease probability</span></div>
+        </div>
+        <p class="result-msg" id="resultMsg"></p>
+        <div class="meter"><div class="meter-bar"><div class="meter-pin" id="meterPin"></div></div>
+          <div class="meter-lbl"><span>Low</span><span>Medium</span><span>High</span></div></div>
+        <div class="factors" id="factors"></div>
+        <div class="btn-row" style="margin-top:14px">
+          <button class="btn btn-grey" onclick="window.print()">Print Result</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card history" id="historyCard" style="margin-top:20px; display:none">
+      <h3>Recent Predictions <button class="link-btn" id="clearHistory">(clear)</button></h3>
+      <div class="table-wrap"><table id="historyTable"></table></div>
+    </div>
+  </div>
+</div>
+
+<footer class="footer">
+  <p>&copy; <span id="year"></span> HeartCare AI | BCA (AI &amp; Data Science) Project | Graphic Era University</p>
+  <p>For learning purpose only. Not a replacement for a doctor.</p>
+</footer>
+<script src="main.js"></script>
+<script src="predict.js"></script>
+</body>
+</html>

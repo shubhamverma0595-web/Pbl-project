@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home | HeartCare AI</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav class="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="logo">Heart<span>Care</span> AI</a>
+    <button class="menu-btn" id="menuBtn" aria-label="Menu">&#9776;</button>
+    <div class="nav-links" id="navLinks">
+      <a href="index.html">Home</a>
+      <a href="predict.html">Predict</a>
+      <a href="performance.html">Model Performance</a>
+    </div>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="container hero-inner">
+    <div class="hero-text">
+      <h1>Check your heart disease risk using Machine Learning</h1>
+      <p>Enter 11 simple medical values and our trained model will estimate the chance of heart disease in a few seconds.</p>
+      <a href="predict.html" class="btn">Start Prediction</a>
+      <a href="performance.html" class="btn btn-outline">View Model Accuracy</a>
+    </div>
+    <div class="hero-icon">&#10084;&#65039;</div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="grid-4" id="stats">
+      <div class="card stat"><div class="num" id="statRows">--</div><div class="label">Patient records used</div></div>
+      <div class="card stat"><div class="num">11</div><div class="label">Input features</div></div>
+      <div class="card stat"><div class="num" id="statAcc">--</div><div class="label">Test accuracy</div></div>
+      <div class="card stat"><div class="num" id="statAuc">--</div><div class="label">ROC-AUC score</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="container">
+    <div class="section-title">
+      <h2>How it works</h2>
+      <p>Simple 3 step process</p>
+    </div>
+    <div class="grid-3">
+      <div class="card"><div class="card-icon">&#128221;</div><h3>1. Enter details</h3><p>Fill the form with age, blood pressure, cholesterol, ECG result and other values from a medical report.</p></div>
+      <div class="card"><div class="card-icon">&#129504;</div><h3>2. Model predicts</h3><p>A stacking model made from Gradient Boosting, Random Forest, Extra Trees and Neural Network checks the values.</p></div>
+      <div class="card"><div class="card-icon">&#128202;</div><h3>3. See the result</h3><p>You get the disease probability, a risk level (Low / Medium / High) and the risk factors found in your values.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="container">
+    <div class="section-title">
+      <h2>About the project</h2>
+      <p>What is used to build it</p>
+    </div>
+    <div class="grid-3">
+      <div class="card"><h3>Machine Learning</h3><p>Python, pandas, scikit-learn. Models are compared using 5-fold cross validation.</p></div>
+      <div class="card"><h3>Backend</h3><p>Flask API that loads the saved model and returns the prediction as JSON.</p></div>
+      <div class="card"><h3>Frontend</h3><p>HTML, CSS and JavaScript. The page talks to the Flask API using fetch().</p></div>
+    </div>
+    <div class="notice"><b>Disclaimer:</b> This is a college project. The result is only a prediction and not a medical diagnosis. Please consult a doctor for any health problem.</div>
+  </div>
+</section>
+
+<footer class="footer">
+  <p>&copy; <span id="year"></span> HeartCare AI | BCA (AI &amp; Data Science) Project | Graphic Era University</p>
+  <p>For learning purpose only. Not a replacement for a doctor.</p>
+</footer>
+<script src="main.js"></script>
+<script>
+fetch("/api/metrics")
+  .then(function (r) { return r.json(); })
+  .then(function (m) {
+    document.getElementById("statRows").innerText = m.rows_after_cleaning;
+    document.getElementById("statAcc").innerText = (m.test_scores.accuracy * 100).toFixed(1) + "%";
+    document.getElementById("statAuc").innerText = m.test_scores.roc_auc.toFixed(3);
+  })
+  .catch(function () {});
+</script>
+</body>
+</html>
